@@ -1,0 +1,2053 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MACR_AMO | Design de Interiores com Macramê</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Dancing+Script:wght@500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --telha: #C17F59;
+            --telha-escuro: #A66B48;
+            --terracota: #D4A574;
+            --areia: #E8D4C4;
+            --creme: #F5EDE6;
+            --off-white: #FFF8F0;
+            --taupe: #B8A394;
+            --marrom: #8B6F5C;
+            --texto: #5D4E42;
+            --texto-claro: #8B7B6B;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--off-white);
+            color: var(--texto);
+            overflow-x: hidden;
+        }
+
+        /* ==================== LOADING SCREEN ==================== */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--creme) 0%, var(--areia) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loading-logo {
+            text-align: center;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .loading-logo h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--telha);
+            letter-spacing: 8px;
+            margin-bottom: -10px;
+        }
+
+        .loading-logo .amo {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: var(--marrom);
+            font-weight: 600;
+        }
+
+        .loading-spinner {
+            margin-top: 40px;
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--areia);
+            border-top: 3px solid var(--telha);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .loading-text {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: var(--texto-claro);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* ==================== HEADER ==================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+
+        header.scrolled {
+            background: rgba(255, 248, 240, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 30px rgba(139, 111, 92, 0.1);
+            padding: 15px 60px;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .logo h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--telha);
+            letter-spacing: 4px;
+            line-height: 1;
+        }
+
+        .logo .amo {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            color: var(--marrom);
+            margin-left: 5px;
+            font-weight: 600;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--texto);
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--telha);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--telha);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .header-contact {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-contact a {
+            color: var(--texto);
+            font-size: 1.2rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .header-contact a:hover {
+            color: var(--telha);
+            transform: scale(1.1);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            width: 30px;
+            height: 2px;
+            background: var(--telha);
+            transition: all 0.3s ease;
+        }
+
+        /* ==================== HERO SECTION - ESTILO REVISTA ==================== */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 120px 80px;
+            background: var(--creme);
+            position: relative;
+        }
+
+        .hero-tag {
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--telha);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: var(--texto);
+            line-height: 1.1;
+            margin-bottom: 30px;
+        }
+
+        .hero-title span {
+            color: var(--telha);
+            font-style: italic;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--texto-claro);
+            line-height: 1.8;
+            max-width: 450px;
+            margin-bottom: 40px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 35px;
+            background: var(--telha);
+            color: white;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.4s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: var(--telha-escuro);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(193, 127, 89, 0.3);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 35px;
+            background: transparent;
+            color: var(--texto);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 2px solid var(--taupe);
+            transition: all 0.4s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--texto);
+            color: white;
+            border-color: var(--texto);
+        }
+
+        .hero-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-image-overlay {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            right: 40px;
+            background: rgba(255, 248, 240, 0.95);
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-image-overlay p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--telha);
+            margin-bottom: 5px;
+        }
+
+        .hero-image-overlay span {
+            font-size: 0.8rem;
+            color: var(--texto-claro);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ==================== SECTION STYLES ==================== */
+        section {
+            padding: 100px 80px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--telha);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--texto);
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--terracota);
+        }
+
+        /* ==================== ABOUT SECTION ==================== */
+        .about {
+            background: white;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            position: relative;
+        }
+
+        .about-images img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .about-images img:first-child {
+            grid-column: 1 / -1;
+            height: 350px;
+        }
+
+        .about-content .section-tag {
+            text-align: left;
+        }
+
+        .about-content .section-title {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .about-content p {
+            color: var(--texto-claro);
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .about-features {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .about-feature {
+            text-align: center;
+        }
+
+        .about-feature h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--telha);
+            margin-bottom: 5px;
+        }
+
+        .about-feature p {
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--texto-claro);
+            margin-bottom: 0;
+        }
+
+        /* ==================== PORTFOLIO SECTION ==================== */
+        .portfolio {
+            background: var(--creme);
+        }
+
+        .portfolio-filter {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 12px 25px;
+            background: transparent;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--texto-claro);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .filter-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--telha);
+            transition: width 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            color: var(--telha);
+        }
+
+        .filter-btn:hover::after,
+        .filter-btn.active::after {
+            width: 100%;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 1;
+        }
+
+        .portfolio-item.featured {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(93, 78, 66, 0.9) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-overlay h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .portfolio-overlay p {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.8);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .portfolio-overlay .instagram-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 8px 12px;
+            font-size: 0.7rem;
+            color: var(--telha);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* ==================== PRODUCTS SECTION ==================== */
+        .products {
+            background: white;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--off-white);
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(139, 111, 92, 0.15);
+        }
+
+        .product-image {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--telha);
+            color: white;
+            padding: 5px 12px;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--texto);
+            margin-bottom: 10px;
+        }
+
+        .product-info .price {
+            font-size: 1.1rem;
+            color: var(--telha);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        /* SISTEMA DE CORES - DISPONIBILIDADE */
+        .color-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .color-option {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .color-option:hover {
+            transform: scale(1.15);
+        }
+
+        .color-option.available {
+            box-shadow: 0 0 0 2px white, 0 0 0 4px var(--telha);
+            opacity: 1;
+        }
+
+        .color-option.unavailable {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .color-option.unavailable::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -2px;
+            right: -2px;
+            height: 2px;
+            background: var(--marrom);
+            transform: rotate(-45deg);
+        }
+
+        .color-option[data-color="natural"] { background: #E8D4C4; }
+        .color-option[data-color="terracota"] { background: #C17F59; }
+        .color-option[data-color="marrom"] { background: #8B6F5C; }
+        .color-option[data-color="offwhite"] { background: #FFF8F0; border: 1px solid #ddd; }
+        .color-option[data-color="verde"] { background: #A8B5A0; }
+        .color-option[data-color="mostarda"] { background: #D4A84B; }
+
+        .availability-text {
+            font-size: 0.75rem;
+            color: var(--texto-claro);
+            margin-bottom: 15px;
+        }
+
+        .availability-text.available {
+            color: #6B8E5A;
+        }
+
+        .availability-text.unavailable {
+            color: #C17F59;
+        }
+
+        .product-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--texto);
+            color: white;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .product-btn:hover {
+            background: var(--telha);
+        }
+
+        /* ==================== INSTAGRAM FEED ==================== */
+        .instagram-section {
+            background: var(--creme);
+            text-align: center;
+        }
+
+        .instagram-feed {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 5px;
+            margin-top: 50px;
+        }
+
+        .instagram-item {
+            aspect-ratio: 1;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .instagram-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .instagram-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .instagram-item::before {
+            content: '\f16d';
+            font-family: 'Font Awesome 6 Brands';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 2;
+        }
+
+        .instagram-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(193, 127, 89, 0.7);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .instagram-item:hover::before,
+        .instagram-item:hover::after {
+            opacity: 1;
+        }
+
+        .instagram-cta {
+            margin-top: 40px;
+        }
+
+        .instagram-cta a {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--texto);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .instagram-cta a:hover {
+            color: var(--telha);
+        }
+
+        /* ==================== CONTACT / ORDER FORM ==================== */
+        .contact {
+            background: white;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .contact-info {
+            padding: 40px 0;
+        }
+
+        .contact-info .section-tag,
+        .contact-info .section-title {
+            text-align: left;
+        }
+
+        .contact-info p {
+            color: var(--texto-claro);
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .contact-item i {
+            width: 50px;
+            height: 50px;
+            background: var(--creme);
+            color: var(--telha);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .contact-item div h4 {
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--texto-claro);
+            margin-bottom: 5px;
+        }
+
+        .contact-item div p {
+            color: var(--texto);
+            margin-bottom: 0;
+            font-weight: 500;
+        }
+
+        .contact-item div a {
+            color: var(--texto);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item div a:hover {
+            color: var(--telha);
+        }
+
+        .contact-form-wrapper {
+            background: var(--creme);
+            padding: 50px;
+        }
+
+        .contact-form-wrapper h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--texto);
+            margin-bottom: 10px;
+        }
+
+        .contact-form-wrapper > p {
+            color: var(--texto-claro);
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--texto);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 15px;
+            border: 1px solid var(--areia);
+            background: white;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            color: var(--texto);
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--telha);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            background: var(--texto);
+            color: white;
+            padding: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand .logo h1 {
+            color: white;
+        }
+
+        .footer-brand .logo .amo {
+            color: var(--terracota);
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+            margin-top: 20px;
+        }
+
+        .footer-links h4 {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            color: var(--terracota);
+        }
+
+        .footer-links ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links ul li a:hover {
+            color: white;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .footer-social a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background: var(--telha);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.85rem;
+        }
+
+        /* ==================== WHATSAPP FLOAT BUTTON ==================== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 25px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 35px rgba(37, 211, 102, 0.5);
+        }
+
+        /* ==================== MODAL ==================== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10001;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: var(--creme);
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--texto);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--telha);
+            color: white;
+        }
+
+        .modal-body {
+            padding: 50px;
+        }
+
+        .modal-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 992px) {
+            section {
+                padding: 80px 40px;
+            }
+
+            header {
+                padding: 20px 30px;
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 400px;
+                height: 100vh;
+                background: var(--off-white);
+                padding: 100px 40px;
+                transition: right 0.4s ease;
+                box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+            }
+
+            nav.active {
+                right: 0;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            nav ul li a {
+                font-size: 1.1rem;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .menu-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 6px);
+            }
+
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -6px);
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content {
+                padding: 150px 40px 80px;
+                order: 2;
+            }
+
+            .hero-image {
+                height: 50vh;
+                order: 1;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .portfolio-item.featured {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .instagram-feed {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .contact {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form-wrapper {
+                padding: 40px;
+            }
+
+            footer {
+                padding: 60px 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons .btn-primary,
+            .hero-buttons .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .about-features {
+                justify-content: center;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-item.featured {
+                grid-column: span 1;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .loading-logo h1 {
+                font-size: 2.5rem;
+            }
+
+            .loading-logo .amo {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            section {
+                padding: 60px 20px;
+            }
+
+            header {
+                padding: 15px 20px;
+            }
+
+            .hero-content {
+                padding: 120px 20px 60px;
+            }
+
+            .instagram-feed {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-form-wrapper {
+                padding: 30px 20px;
+            }
+
+            footer {
+                padding: 40px 20px;
+            }
+
+            .modal-body {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- LOADING SCREEN -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-logo">
+            <h1>MACR_AMO</h1>
+            <span class="amo">amo</span>
+        </div>
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Carregando</p>
+    </div>
+
+    <!-- HEADER -->
+    <header id="header">
+        <div class="logo">
+            <h1>MACR_AMO</h1>
+            <span class="amo">amo</span>
+        </div>
+        
+        <nav id="nav">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#portfolio">Portfólio</a></li>
+                <li><a href="#produtos">Produtos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-contact">
+            <a href="https://instagram.com/macr_amo" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/5571987220342" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="hero-tag">Design de Interiores</span>
+            <h1 class="hero-title">Arte em <span>Macramê</span> para transformar seu espaço</h1>
+            <p class="hero-description">
+                Peças únicas feitas à mão com técnicas tradicionais de macramê. 
+                Cada criação é pensada para trazer elegância, aconchego e personalidade 
+                ao seu ambiente.
+            </p>
+            <div class="hero-buttons">
+                <a href="https://wa.me/5571987220342?text=Olá! Gostaria de saber mais sobre as peças de macramê." class="btn-primary">
+                    <i class="fab fa-whatsapp"></i> Fale Conosco
+                </a>
+                <a href="#portfolio" class="btn-secondary">
+                    Ver Portfólio
+                </a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1622467827417-bbe6e3b06eed?w=800" alt="Macramê Decorativo">
+            <div class="hero-image-overlay">
+                <p>"A arte de criar conexões através dos nós"</p>
+                <span>@macr_amo</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="sobre">
+        <div class="about-images">
+            <img src="https://images.unsplash.com/photo-1596566834039-8c7a4f0f8f2e?w=800" alt="Processo Macramê">
+            <img src="https://images.unsplash.com/photo-1615196534555-cf368681e6e4?w=400" alt="Detalhes">
+            <img src="https://images.unsplash.com/photo-1608626579373-fd7c9c11b5f9?w=400" alt="Criação">
+        </div>
+        <div class="about-content">
+            <span class="section-tag">Nossa História</span>
+            <h2 class="section-title">Tradição e Arte em Cada Nó</h2>
+            <p>
+                A MACR_AMO nasceu da paixão por transformar fios em arte. Cada peça é 
+                cuidadosamente criada à mão, respeitando técnicas tradicionais do macramê 
+                combinadas com design contemporâneo.
+            </p>
+            <p>
+                Acreditamos que a decoração deve contar histórias. Por isso, cada criação 
+                carrega não apenas beleza, mas também a energia e dedicação de quem a fez. 
+                Trabalhamos com materiais de qualidade para garantir durabilidade e elegância.
+            </p>
+            <div class="about-features">
+                <div class="about-feature">
+                    <h3>100%</h3>
+                    <p>Feito à Mão</p>
+                </div>
+                <div class="about-feature">
+                    <h3>50+</h3>
+                    <p>Peças Criadas</p>
+                </div>
+                <div class="about-feature">
+                    <h3>5</h3>
+                    <p>Anos de Arte</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO SECTION -->
+    <section class="portfolio" id="portfolio">
+        <div class="section-header">
+            <span class="section-tag">Nossos Trabalhos</span>
+            <h2 class="section-title">Portfólio</h2>
+            <p class="section-subtitle">Inspirações & Criações</p>
+        </div>
+
+        <div class="portfolio-filter">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="original">Originais</button>
+            <button class="filter-btn" data-filter="inspiracao">Inspirações</button>
+            <button class="filter-btn" data-filter="ambiente">Ambientes</button>
+        </div>
+
+        <div class="portfolio-grid">
+            <div class="portfolio-item featured" data-category="original">
+                <img src="https://images.unsplash.com/photo-1622467827417-bbe6e3b06eed?w=800" alt="Painel Grande Macramê">
+                <div class="portfolio-overlay">
+                    <span class="instagram-badge"><i class="fab fa-instagram"></i> @macr_amo</span>
+                    <h3>Painel Mandala Grande</h3>
+                    <p>Peça Original</p>
+                </div>
+            </div>
+            <div class="portfolio-item" data-category="original">
+                <img src="https://images.unsplash.com/photo-1615196534555-cf368681e6e4?w=400" alt="Porta Plantas">
+                <div class="portfolio-overlay">
+                    <span class="instagram-badge"><i class="fab fa-instagram"></i> @macr_amo</span>
+                    <h3>Porta Plantas Suspenso</h3>
+                    <p>Peça Original</p>
+                </div>
+            </div>
+            <div class="portfolio-item" data-category="inspiracao">
+                <img src="https://images.unsplash.com/photo-1608626579373-fd7c9c11b5f9?w=400" alt="Inspiração">
+                <div class="portfolio-overlay">
+                    <h3>Cortina Decorativa</h3>
+                    <p>Inspiração</p>
+                </div>
+            </div>
+            <div class="portfolio-item" data-category="ambiente">
+                <img src="https://images.unsplash.com/photo-1596566834039-8c7a4f0f8f2e?w=400" alt="Ambiente Decorado">
+                <div class="portfolio-overlay">
+                    <h3>Sala de Estar</h3>
+                    <p>Ambiente Decorado</p>
+                </div>
+            </div>
+            <div class="portfolio-item" data-category="original">
+                <img src="https://images.unsplash.com/photo-1592492135673-55966d3b541a?w=400" alt="Espelho Macramê">
+                <div class="portfolio-overlay">
+                    <span class="instagram-badge"><i class="fab fa-instagram"></i> @macr_amo</span>
+                    <h3>Moldura de Espelho</h3>
+                    <p>Peça Original</p>
+                </div>
+            </div>
+            <div class="portfolio-item" data-category="inspiracao">
+                <img src="https://images.unsplash.com/photo-1520333789090-1afc82db536a?w=400" alt="Cabeceira">
+                <div class="portfolio-overlay">
+                    <h3>Cabeceira Artesanal</h3>
+                    <p>Inspiração</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <section class="products" id="produtos">
+        <div class="section-header">
+            <span class="section-tag">Loja</span>
+            <h2 class="section-title">Peças Disponíveis</h2>
+            <p class="section-subtitle">Pronta Entrega</p>
+        </div>
+
+        <div class="products-grid">
+            <!-- Produto 1 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1622467827417-bbe6e3b06eed?w=500" alt="Painel Mandala">
+                    <span class="product-badge">Novo</span>
+                </div>
+                <div class="product-info">
+                    <h3>Painel Mandala</h3>
+                    <p class="price">R$ 280,00</p>
+                    <div class="color-options">
+                        <span class="color-option available" data-color="natural" title="Natural - Disponível"></span>
+                        <span class="color-option available" data-color="terracota" title="Terracota - Disponível"></span>
+                        <span class="color-option unavailable" data-color="marrom" title="Marrom - Indisponível"></span>
+                        <span class="color-option available" data-color="offwhite" title="Off-White - Disponível"></span>
+                    </div>
+                    <p class="availability-text available">✓ Cores acesas disponíveis</p>
+                    <button class="product-btn" onclick="openOrderModal('Painel Mandala', 'R$ 280,00')">
+                        Fazer Pedido
+                    </button>
+                </div>
+            </div>
+
+            <!-- Produto 2 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1615196534555-cf368681e6e4?w=500" alt="Porta Plantas">
+                </div>
+                <div class="product-info">
+                    <h3>Porta Plantas Trio</h3>
+                    <p class="price">R$ 150,00</p>
+                    <div class="color-options">
+                        <span class="color-option available" data-color="natural" title="Natural - Disponível"></span>
+                        <span class="color-option unavailable" data-color="terracota" title="Terracota - Indisponível"></span>
+                        <span class="color-option available" data-color="verde" title="Verde - Disponível"></span>
+                        <span class="color-option available" data-color="mostarda" title="Mostarda - Disponível"></span>
+                    </div>
+                    <p class="availability-text available">✓ Cores acesas disponíveis</p>
+                    <button class="product-btn" onclick="openOrderModal('Porta Plantas Trio', 'R$ 150,00')">
+                        Fazer Pedido
+                    </button>
+                </div>
+            </div>
+
+            <!-- Produto 3 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1592492135673-55966d3b541a?w=500" alt="Espelho Decorativo">
+                    <span class="product-badge">Popular</span>
+                </div>
+                <div class="product-info">
+                    <h3>Espelho Boho</h3>
+                    <p class="price">R$ 220,00</p>
+                    <div class="color-options">
+                        <span class="color-option available" data-color="natural" title="Natural - Disponível"></span>
+                        <span class="color-option available" data-color="offwhite" title="Off-White - Disponível"></span>
+                        <span class="color-option unavailable" data-color="terracota" title="Terracota - Indisponível"></span>
+                        <span class="color-option unavailable" data-color="marrom" title="Marrom - Indisponível"></span>
+                    </div>
+                    <p class="availability-text available">✓ Cores acesas disponíveis</p>
+                    <button class="product-btn" onclick="openOrderModal('Espelho Boho', 'R$ 220,00')">
+                        Fazer Pedido
+                    </button>
+                </div>
+            </div>
+
+            <!-- Produto 4 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1520333789090-1afc82db536a?w=500" alt="Cabeceira">
+                </div>
+                <div class="product-info">
+                    <h3>Cabeceira Queen</h3>
+                    <p class="price">R$ 480,00</p>
+                    <div class="color-options">
+                        <span class="color-option unavailable" data-color="natural" title="Natural - Indisponível"></span>
+                        <span class="color-option available" data-color="offwhite" title="Off-White - Disponível"></span>
+                        <span class="color-option available" data-color="terracota" title="Terracota - Disponível"></span>
+                        <span class="color-option unavailable" data-color="marrom" title="Marrom - Indisponível"></span>
+                    </div>
+                    <p class="availability-text available">✓ Cores acesas disponíveis</p>
+                    <button class="product-btn" onclick="openOrderModal('Cabeceira Queen', 'R$ 480,00')">
+                        Fazer Pedido
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSTAGRAM SECTION -->
+    <section class="instagram-section">
+        <div class="section-header">
+            <span class="section-tag">Instagram</span>
+            <h2 class="section-title">@macr_amo</h2>
+            <p class="section-subtitle">Siga nosso trabalho</p>
+        </div>
+
+        <div class="instagram-feed">
+            <div class="instagram-item">
+                <img src="https://images.unsplash.com/photo-1622467827417-bbe6e3b06eed?w=300" alt="Instagram 1">
+            </div>
+            <div class="instagram-item">
+                <img src="https://images.unsplash.com/photo-1615196534555-cf368681e6e4?w=300" alt="Instagram 2">
+            </div>
+            <div class="instagram-item">
+                <img src="https://images.unsplash.com/photo-1608626579373-fd7c9c11b5f9?w=300" alt="Instagram 3">
+            </div>
+            <div class="instagram-item">
+                <img src="https://images.unsplash.com/photo-1596566834039-8c7a4f0f8f2e?w=300" alt="Instagram 4">
+            </div>
+            <div class="instagram-item">
+                <img src="https://images.unsplash.com/photo-1592492135673-55966d3b541a?w=300" alt="Instagram 5">
+            </div>
+            <div class="instagram-item">
+                <img src="https://images.unsplash.com/photo-1520333789090-1afc82db536a?w=300" alt="Instagram 6">
+            </div>
+        </div>
+
+        <div class="instagram-cta">
+            <a href="https://instagram.com/macr_amo" target="_blank">
+                <i class="fab fa-instagram"></i> Seguir no Instagram
+            </a>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact" id="contato">
+        <div class="contact-info">
+            <span class="section-tag">Contato</span>
+            <h2 class="section-title">Vamos Conversar?</h2>
+            <p>
+                Ficou interessada em alguma peça ou quer encomendar algo personalizado? 
+                Entre em contato conosco pelo WhatsApp. Respondemos rapidinho!
+            </p>
+
+            <div class="contact-details">
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <div>
+                        <h4>WhatsApp</h4>
+                        <a href="https://wa.me/5571987220342">(71) 9 8722-0342</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-instagram"></i>
+                    <div>
+                        <h4>Instagram</h4>
+                        <a href="https://instagram.com/macr_amo" target="_blank">@macr_amo</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="far fa-clock"></i>
+                    <div>
+                        <h4>Atendimento</h4>
+                        <p>Seg a Sex: 9h às 18h</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form-wrapper">
+            <h3>Faça seu Pedido</h3>
+            <p>Preencha o formulário e enviaremos direto para nosso WhatsApp</p>
+            
+            <form class="contact-form" id="orderForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo</label>
+                        <input type="text" id="nome" name="nome" required placeholder="Seu nome">
+                    </div>
+                    <div class="form-group">
+                        <label for="telefone">Telefone / WhatsApp</label>
+                        <input type="tel" id="telefone" name="telefone" required placeholder="(00) 00000-0000">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="produto">Peça de Interesse</label>
+                    <select id="produto" name="produto" required>
+                        <option value="">Selecione uma peça</option>
+                        <option value="Painel Mandala - R$ 280,00">Painel Mandala - R$ 280,00</option>
+                        <option value="Porta Plantas Trio - R$ 150,00">Porta Plantas Trio - R$ 150,00</option>
+                        <option value="Espelho Boho - R$ 220,00">Espelho Boho - R$ 220,00</option>
+                        <option value="Cabeceira Queen - R$ 480,00">Cabeceira Queen - R$ 480,00</option>
+                        <option value="Peça Personalizada">Peça Personalizada (sob consulta)</option>
+                        <option value="Outro">Outro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="cor">Cor Desejada</label>
+                    <select id="cor" name="cor">
+                        <option value="">Selecione a cor</option>
+                        <option value="Natural">Natural</option>
+                        <option value="Terracota">Terracota</option>
+                        <option value="Off-White">Off-White</option>
+                        <option value="Marrom">Marrom</option>
+                        <option value="Verde">Verde</option>
+                        <option value="Mostarda">Mostarda</option>
+                        <option value="Consultar disponibilidade">Consultar disponibilidade</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="mensagem">Observações</label>
+                    <textarea id="mensagem" name="mensagem" placeholder="Detalhes adicionais, medidas específicas, dúvidas..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+                    <i class="fab fa-whatsapp"></i> Enviar Pedido via WhatsApp
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <h1>MACR_AMO</h1>
+                    <span class="amo">amo</span>
+                </div>
+                <p>
+                    Arte em macramê feita com amor e dedicação. 
+                    Transformando espaços através de peças únicas 
+                    que contam histórias.
+                </p>
+                <div class="footer-social">
+                    <a href="https://instagram.com/macr_amo" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/5571987220342" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Menu</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#portfolio">Portfólio</a></li>
+                    <li><a href="#produtos">Produtos</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Produtos</h4>
+                <ul>
+                    <li><a href="#produtos">Painéis</a></li>
+                    <li><a href="#produtos">Porta Plantas</a></li>
+                    <li><a href="#produtos">Espelhos</a></li>
+                    <li><a href="#produtos">Cabeceiras</a></li>
+                    <li><a href="https://wa.me/5571987220342">Personalizados</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Contato</h4>
+                <ul>
+                    <li><a href="https://wa.me/5571987220342">(71) 9 8722-0342</a></li>
+                    <li><a href="https://instagram.com/macr_amo">@macr_amo</a></li>
+                    <li><a href="#">Salvador - BA</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 MACR_AMO. Todos os direitos reservados.</p>
+            <p>Feito com ♥ para amantes de arte</p>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FLOAT BUTTON -->
+    <a href="https://wa.me/5571987220342?text=Olá! Vim pelo site e gostaria de saber mais sobre as peças de macramê." class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- ORDER MODAL -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeOrderModal()">&times;</button>
+            <div class="modal-body">
+                <h3>Fazer Pedido</h3>
+                <p id="modalProductName" style="color: var(--telha); font-weight: 600; margin-bottom: 20px;"></p>
+                
+                <form class="contact-form" id="modalOrderForm">
+                    <div class="form-group">
+                        <label for="modalNome">Nome Completo</label>
+                        <input type="text" id="modalNome" required placeholder="Seu nome">
+                    </div>
+                    <div class="form-group">
+                        <label for="modalTelefone">WhatsApp</label>
+                        <input type="tel" id="modalTelefone" required placeholder="(00) 00000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label for="modalCor">Cor Desejada</label>
+                        <select id="modalCor">
+                            <option value="Natural">Natural</option>
+                            <option value="Terracota">Terracota</option>
+                            <option value="Off-White">Off-White</option>
+                            <option value="Marrom">Marrom</option>
+                            <option value="Verde">Verde</option>
+                            <option value="Mostarda">Mostarda</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalObs">Observações</label>
+                        <textarea id="modalObs" placeholder="Alguma observação?"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+                        <i class="fab fa-whatsapp"></i> Enviar via WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== LOADING SCREEN ====================
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loadingScreen').classList.add('hidden');
+            }, 3000); // 3 segundos de loading
+        });
+
+        // ==================== HEADER SCROLL ====================
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // ==================== MOBILE MENU ====================
+        const menuToggle = document.getElementById('menuToggle');
+        const nav = document.getElementById('nav');
+
+        menuToggle.addEventListener('click', function() {
+            menuToggle.classList.toggle('active');
+            nav.classList.toggle('active');
+        });
+
+        // Close menu when clicking a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                menuToggle.classList.remove('active');
+                nav.classList.remove('active');
+            });
+        });
+
+        // ==================== PORTFOLIO FILTER ====================
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all buttons
+                filterBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                this.classList.add('active');
+
+                const filter = this.dataset.filter;
+
+                portfolioItems.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // ==================== COLOR OPTIONS TOOLTIP ====================
+        document.querySelectorAll('.color-option').forEach(option => {
+            option.addEventListener('click', function() {
+                if (!this.classList.contains('unavailable')) {
+                    // Remove selection from siblings
+                    this.parentElement.querySelectorAll('.color-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    // Add selection to clicked
+                    this.classList.add('selected');
+                }
+            });
+        });
+
+        // ==================== ORDER MODAL ====================
+        let currentProduct = '';
+        let currentPrice = '';
+
+        function openOrderModal(product, price) {
+            currentProduct = product;
+            currentPrice = price;
+            document.getElementById('modalProductName').textContent = `${product} - ${price}`;
+            document.getElementById('orderModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('orderModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeOrderModal();
+            }
+        });
+
+        // ==================== FORM SUBMISSIONS ====================
+        // Main contact form
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nome = document.getElementById('nome').value;
+            const telefone = document.getElementById('telefone').value;
+            const produto = document.getElementById('produto').value;
+            const cor = document.getElementById('cor').value;
+            const mensagem = document.getElementById('mensagem').value;
+
+            const whatsappMessage = `Olá! Vim pelo site MACR_AMO 🌿
+
+*Dados do Pedido:*
+👤 Nome: ${nome}
+📱 Telefone: ${telefone}
+🎨 Peça: ${produto}
+🎨 Cor: ${cor || 'Não especificada'}
+
+📝 Observações: ${mensagem || 'Nenhuma'}
+
+Aguardo retorno! 💛`;
+
+            const whatsappURL = `https://wa.me/5571987220342?text=${encodeURIComponent(whatsappMessage)}`;
+            window.open(whatsappURL, '_blank');
+        });
+
+        // Modal form
+        document.getElementById('modalOrderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nome = document.getElementById('modalNome').value;
+            const telefone = document.getElementById('modalTelefone').value;
+            const cor = document.getElementById('modalCor').value;
+            const obs = document.getElementById('modalObs').value;
+
+            const whatsappMessage = `Olá! Vim pelo site MACR_AMO 🌿
+
+*Pedido Rápido:*
+👤 Nome: ${nome}
+📱 Telefone: ${telefone}
+🎨 Peça: ${currentProduct}
+💰 Valor: ${currentPrice}
+🎨 Cor: ${cor}
+
+📝 Observações: ${obs || 'Nenhuma'}
+
+Aguardo retorno! 💛`;
+
+            const whatsappURL = `https://wa.me/5571987220342?text=${encodeURIComponent(whatsappMessage)}`;
+            window.open(whatsappURL, '_blank');
+            closeOrderModal();
+        });
+
+        // ==================== PHONE MASK ====================
+        function phoneMask(input) {
+            let value = input.value.replace(/\D/g, '');
+            if (value.length > 11) value = value.slice(0, 11);
+            
+            if (value.length > 6) {
+                value = `(${value.slice(0, 2)}) ${value.slice(2, 7)}-${value.slice(7)}`;
+            } else if (value.length > 2) {
+                value = `(${value.slice(0, 2)}) ${value.slice(2)}`;
+            } else if (value.length > 0) {
+                value = `(${value}`;
+            }
+            
+            input.value = value;
+        }
+
+        document.getElementById('telefone').addEventListener('input', function() {
+            phoneMask(this);
+        });
+
+        document.getElementById('modalTelefone').addEventListener('input', function() {
+            phoneMask(this);
+        });
+
+        // ==================== SMOOTH SCROLL FOR ANCHOR LINKS ====================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ==================== INSTAGRAM FEED CLICK ====================
+        document.querySelectorAll('.instagram-item').forEach(item => {
+            item.addEventListener('click', function() {
+                window.open('https://instagram.com/macr_amo', '_blank');
+            });
+        });
+
+        // ==================== ANIMATION ON SCROLL ====================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.product-card, .portfolio-item, .about-feature').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
